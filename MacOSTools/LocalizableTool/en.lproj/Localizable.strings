@@ -1,0 +1,47 @@
+/* MacOS Tools - English */
+
+// MARK: - TabBar
+"TabBar.Tools" = "Tools";
+"TabBar.Settings" = "Settings";
+
+// MARK: - Tools
+"Tools.Available" = "Available Tools";
+"Tools.LocalOnly" = "Files are processed on this Mac and are never uploaded.";
+"Tools.CSV.Title" = "CSV Category Statistics";
+"Tools.CSV.Subtitle" = "Count Category and Sub-category combinations, ignoring case.";
+"Tools.CSV.Loaded" = "Loaded {count} records";
+
+// MARK: - CSV
+"CSV.Loading" = "Reading CSV…";
+"CSV.Choose.Title" = "Choose a CSV file to get started";
+"CSV.Choose.Description" = "The CSV must contain the columns id, name, Category, and Sub-category.\nCategory and Sub-category are grouped without regard to case.";
+"CSV.Choose.Button" = "Choose CSV File";
+"CSV.Choose.DropHint" = "You can also drop a CSV file here";
+"CSV.Change.Button" = "Change CSV";
+"CSV.Combinations.Section" = "Combinations";
+"CSV.Combinations.Footer" = "Combinations are sorted alphabetically. Counting is case-insensitive. Select a combination to see every matching course row.";
+"CSV.Stats.RecordCount" = "{count} records";
+"CSV.Stats.GroupCount" = "{count} groups";
+"CSV.Stats.Summary" = "{records} records · {groups} combinations · Case-insensitive";
+"CSV.Table.ID" = "ID";
+"CSV.Table.CourseName" = "Course Name";
+"CSV.Table.Category" = "Category";
+"CSV.Table.Subcategory" = "Sub-category";
+
+// MARK: - Settings
+"Settings.Language.Section" = "Language";
+"Settings.Language.Title" = "Interface Language";
+"Settings.Language.Footer" = "Changes apply immediately and are remembered for the next launch.";
+
+// MARK: - Common
+"Common.ListSeparator" = ", ";
+
+// MARK: - Errors
+"Error.InvalidFileType" = "Please choose a .csv file.";
+"Error.FilePicker" = "Could not choose a file.";
+"Error.CSV.Unreadable" = "Could not read the file.";
+"Error.CSV.UnsupportedEncoding" = "The file is not valid UTF-8 text.";
+"Error.CSV.EmptyFile" = "The file is empty.";
+"Error.CSV.MissingColumns" = "The CSV is missing required columns: {columns}.";
+"Error.CSV.Malformed" = "The CSV is malformed.";
+"Error.CSV.NoRows" = "The CSV contains no data rows to display.";

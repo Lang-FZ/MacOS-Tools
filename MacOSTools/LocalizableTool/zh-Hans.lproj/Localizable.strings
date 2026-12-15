@@ -1,0 +1,47 @@
+/* MacOS Tools - 简体中文 */
+
+// MARK: - TabBar
+"TabBar.Tools" = "工具";
+"TabBar.Settings" = "设置";
+
+// MARK: - Tools
+"Tools.Available" = "可用工具";
+"Tools.LocalOnly" = "文件只在本机处理，不会上传到网络。";
+"Tools.CSV.Title" = "CSV 分类统计";
+"Tools.CSV.Subtitle" = "按 Category 和 Sub-category 统计组合数量，不区分大小写。";
+"Tools.CSV.Loaded" = "已载入 {count} 条记录";
+
+// MARK: - CSV
+"CSV.Loading" = "正在读取 CSV…";
+"CSV.Choose.Title" = "选择 CSV 文件开始统计";
+"CSV.Choose.Description" = "CSV 需要包含 id、name、Category、Sub-category 四列。\nCategory 和 Sub-category 会忽略大小写进行组合统计。";
+"CSV.Choose.Button" = "选择 CSV 文件";
+"CSV.Choose.DropHint" = "也可以把 CSV 文件拖到这里";
+"CSV.Change.Button" = "更换 CSV";
+"CSV.Combinations.Section" = "组合";
+"CSV.Combinations.Footer" = "组合按字母顺序排列。统计不区分大小写，点击任意组合可查看该组合的全部课程明细。";
+"CSV.Stats.RecordCount" = "{count} 条记录";
+"CSV.Stats.GroupCount" = "{count} 组";
+"CSV.Stats.Summary" = "{records} 条记录 · {groups} 个组合 · 不区分大小写";
+"CSV.Table.ID" = "ID";
+"CSV.Table.CourseName" = "课程名";
+"CSV.Table.Category" = "Category";
+"CSV.Table.Subcategory" = "Sub-category";
+
+// MARK: - Settings
+"Settings.Language.Section" = "语言";
+"Settings.Language.Title" = "界面语言";
+"Settings.Language.Footer" = "切换后立即生效，并在下次启动时保留。";
+
+// MARK: - Common
+"Common.ListSeparator" = "、";
+
+// MARK: - Errors
+"Error.InvalidFileType" = "请选择 .csv 文件。";
+"Error.FilePicker" = "无法选择文件。";
+"Error.CSV.Unreadable" = "无法读取文件。";
+"Error.CSV.UnsupportedEncoding" = "文件不是有效的 UTF-8 文本。";
+"Error.CSV.EmptyFile" = "文件内容为空。";
+"Error.CSV.MissingColumns" = "CSV 缺少必需的列：{columns}。";
+"Error.CSV.Malformed" = "CSV 格式有误。";
+"Error.CSV.NoRows" = "CSV 中没有可显示的数据行。";
