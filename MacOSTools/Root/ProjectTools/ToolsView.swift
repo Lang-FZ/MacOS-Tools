@@ -11,9 +11,26 @@ struct ToolsView: View {
                     NavigationLink {
                         CSVStatsToolView()
                     } label: {
-                        ToolRow(status: loadedStatus)
+                        ToolRow(
+                            systemImage: "tablecells",
+                            titleKey: "Tools.CSV.Title",
+                            subtitleKey: "Tools.CSV.Subtitle",
+                            status: loadedStatus
+                        )
                     }
                     .accessibilityIdentifier("tool.csvStats")
+
+                    NavigationLink {
+                        LinkedInEmailListView()
+                    } label: {
+                        ToolRow(
+                            systemImage: "envelope.badge",
+                            titleKey: "Tools.EmailList.Title",
+                            subtitleKey: "Tools.EmailList.Subtitle",
+                            status: nil
+                        )
+                    }
+                    .accessibilityIdentifier("tool.emailList")
                 } header: {
                     Text(appManager.localized("Tools.Available"))
                 } footer: {
@@ -37,6 +54,9 @@ struct ToolsView: View {
 }
 
 private struct ToolRow: View {
+    let systemImage: String
+    let titleKey: String
+    let subtitleKey: String
     let status: String?
     @EnvironmentObject private var appManager: AppManager
 
@@ -55,17 +75,17 @@ private struct ToolRow: View {
                         )
                     )
 
-                Image(systemName: "tablecells")
+                Image(systemName: systemImage)
                     .font(.system(size: 21, weight: .semibold))
                     .foregroundStyle(.white)
             }
             .frame(width: 48, height: 48)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(appManager.localized("Tools.CSV.Title"))
+                Text(appManager.localized(titleKey))
                     .font(.headline)
 
-                Text(appManager.localized("Tools.CSV.Subtitle"))
+                Text(appManager.localized(subtitleKey))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)

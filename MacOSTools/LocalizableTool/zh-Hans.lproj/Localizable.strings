@@ -10,6 +10,8 @@
 "Tools.CSV.Title" = "CSV 分类统计";
 "Tools.CSV.Subtitle" = "按 Category 和 Sub-category 统计组合数量，不区分大小写。";
 "Tools.CSV.Loaded" = "已载入 {count} 条记录";
+"Tools.EmailList.Title" = "Email list";
+"Tools.EmailList.Subtitle" = "把从 Excel 复制的单列内容整理成带单引号、以逗号分隔的列表。";
 
 // MARK: - CSV
 "CSV.Loading" = "正在读取 CSV…";
@@ -27,6 +29,18 @@
 "CSV.Table.CourseName" = "课程名";
 "CSV.Table.Category" = "Category";
 "CSV.Table.Subcategory" = "Sub-category";
+
+// MARK: - Email list
+"EmailList.Description" = "粘贴从 Excel 复制的单列内容。每个非空行会变成一个单引号条目；已有引号不会重复添加，单双引号混用也能识别，双引号会改成单引号，空行和行尾逗号会被忽略，原有顺序保持不变。";
+"EmailList.Input.Title" = "Excel 单列内容";
+"EmailList.Input.Placeholder" = "在这里粘贴这一列内容……\n例如：q@a.com";
+"EmailList.Output.Title" = "整理结果";
+"EmailList.Output.Placeholder" = "整理后的单引号、逗号分隔列表会显示在这里。";
+"EmailList.EntryCount" = "条目：{count}";
+"EmailList.Clear" = "清空";
+"EmailList.Copy" = "复制结果";
+"EmailList.Copied" = "已复制";
+"EmailList.Footer" = "每个条目统一用单引号包裹，条目之间用逗号分隔，最后一行末尾不加逗号。";
 
 // MARK: - Settings
 "Settings.Language.Section" = "语言";

@@ -2,12 +2,12 @@
 
 <img src="MacOSTools/Root/Base/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="144" alt="MacOS Tools app icon">
 
-一个本地运行的 macOS SwiftUI 工具箱。目前包含一个工具：**CSV 分类统计**。
+一个本地运行的 macOS SwiftUI 工具箱。目前包含两个工具：**CSV 分类统计** 和 **Email list**。
 
 ## 功能
 
 - SwiftUI `TabView`：`工具` 和 `设置` 两个标签页。
-- `工具` 标签页是一个列表，其中包含 `CSV 分类统计` 工具。
+- `工具` 标签页是一个列表，其中包含 `CSV 分类统计` 和 `Email list` 两个工具。
 - 选择或拖入 CSV 文件后，按 `Category + Sub-category` 统计组合数量。
 - 组合统计**不区分大小写**：例如 `Data & Analytics` 和 `data & analytics` 会合并；明细中保留原始写法。
 - 组合按字母顺序排列，每一行显示该组合的记录数量。
@@ -15,6 +15,7 @@
   `ID`、`课程名`、`Category`、`Sub-category`。
 - `设置` 标签页提供**中文 / English** 界面语言切换；切换即时生效并在下次启动时保留。
 - 只有 App 的界面文案支持中英文切换；CSV 文件内容、课程名和 `Category` / `Sub-category` 数据保持原样。
+- `Email list` 工具：粘贴从 Excel 复制的单列内容，实时生成带单引号、以逗号分隔的列表，并可一键复制结果。
 - 文件只在本机处理，不上传网络。
 
 ## 运行
@@ -46,13 +47,30 @@ CSV 文件需要包含以下四个列名（列名匹配不区分大小写，`Sub
 
 文件需要是 UTF-8 编码（允许带 BOM）。解析器支持带引号的字段、字段内逗号、双引号转义、CRLF 换行以及引号内换行。
 
+## Email list
+
+在“工具”页打开 `Email list`，把从 Excel 复制的单列内容粘贴到左侧输入框。右侧会实时生成如下格式，点击“复制结果”即可复制：
+
+```text
+'q@a.com',
+'a@a.com',
+'c@q.com'
+```
+
+- 每个非空行对应一个条目，首尾空白和不可见字符会被去除，空行会被忽略。
+- 引号容错：单/双引号混用、只有一侧带引号、重复或嵌套包裹、全角引号都可以识别；不会再额外叠加引号，双引号统一改成单引号。
+- 行尾的逗号、分号（包括全角形式）会被忽略；已有单引号或双引号包裹的条目不会重复加引号。
+- 保留原有顺序和重复项；不校验条目内容，数字 ID 也可以直接处理。
+- 每个条目使用单引号包裹，条目之间用逗号分隔，最后一行末尾不加逗号；条目中的单引号会按 SQL 规则转义为 `''`。
+
 ## 测试
 
-只保留 3 个 UI 测试：
+包含 4 个 UI 测试：
 
 - 打开页面
 - 点击进入子页面
 - 切换到设置
+- 格式化 email list
 
 ```bash
 xcodebuild -project MacOSTools.xcodeproj \
@@ -74,12 +92,14 @@ MacOSTools/
       Assets.xcassets
     TabBar/          标签页与各标签页内容
       RootTabView.swift
-      1-Tools/        CSV 相关代码
+      1-Tools/        CSV 分类统计和 email list 相关代码
         Models.swift
         CSVParser.swift
         CSVStore.swift
         CSVStatsToolView.swift
         GroupDetailView.swift
+        EmailListFormatter.swift
+        LinkedInEmailListView.swift
       2-Settings/     设置标签页
         SettingsView.swift
     ProjectTools/     工具列表
@@ -87,7 +107,7 @@ MacOSTools/
   LocalizableTool/    仅放多语言相关内容
     en.lproj/Localizable.strings
     zh-Hans.lproj/Localizable.strings
-MacOSToolsUITests/ 3 个 UI 流程测试
+MacOSToolsUITests/ 4 个 UI 流程测试
 Scripts/         构建脚本
 ```
 

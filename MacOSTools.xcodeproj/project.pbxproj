@@ -16,6 +16,8 @@
 		90B6C05BE581C4233FC073EC /* GroupDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F21E51DFAFB7B3BA600610 /* GroupDetailView.swift */; };
 		96FED3C20E1C9B2515D001AB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0017D41CB65F5D5553F244AE /* Models.swift */; };
 		A2207E8A212AA6A7BFAE8B14 /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACBFC48248308FBA783EF7A /* ToolsView.swift */; };
+		716B28CB1FE94B23B5AC7031 /* EmailListFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBE030B934A241218B32462F /* EmailListFormatter.swift */; };
+		B02CE2C1929A4981B64BB7A2 /* LinkedInEmailListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A913463095849E7A722DA0C /* LinkedInEmailListView.swift */; };
 		B96ED69600CF32DBD1261922 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FF6440E0B1F3CDC6B43C07 /* SettingsView.swift */; };
 		BD1DC1C0AAD11813042082D6 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A8C3DD17A92EDDBAC2DFCD6 /* Cocoa.framework */; };
 		D3CFBEAAD2CB88F2F5B2F252 /* MacOSToolsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3245A1978924E2D89CE8CD5A /* MacOSToolsApp.swift */; };
@@ -37,6 +39,7 @@
 /* Begin PBXFileReference section */
 		0017D41CB65F5D5553F244AE /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		05FF6440E0B1F3CDC6B43C07 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3A913463095849E7A722DA0C /* LinkedInEmailListView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LinkedInEmailListView.swift; sourceTree = "<group>"; };
 		189D2711A03BA3035672E54B /* MacOSToolsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacOSToolsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3245A1978924E2D89CE8CD5A /* MacOSToolsApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacOSToolsApp.swift; sourceTree = "<group>"; };
 		84115ED760A479EE93B5E6BC /* CSVStatsToolView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSVStatsToolView.swift; sourceTree = "<group>"; };
@@ -49,6 +52,7 @@
 		E1EDB020E12212E93B345FF7 /* AppManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppManager.swift; sourceTree = "<group>"; };
 		E2BAB0687E6F0B5F2AF4A2E7 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ED16BE9547E046056789A2ED /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FBE030B934A241218B32462F /* EmailListFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EmailListFormatter.swift; sourceTree = "<group>"; };
 		F62FCFB28C9FEF712157C114 /* RootTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		F891B4D6994E764D539ED6C3 /* MacOSTools.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacOSTools.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F9F829945D28CD3D11D99DC6 /* CSVStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CSVStore.swift; sourceTree = "<group>"; };
@@ -109,6 +113,8 @@
 				F9F829945D28CD3D11D99DC6 /* CSVStore.swift */,
 				84115ED760A479EE93B5E6BC /* CSVStatsToolView.swift */,
 				C0F21E51DFAFB7B3BA600610 /* GroupDetailView.swift */,
+				FBE030B934A241218B32462F /* EmailListFormatter.swift */,
+				3A913463095849E7A722DA0C /* LinkedInEmailListView.swift */,
 			);
 			name = "1-Tools";
 			path = "1-Tools";
@@ -304,6 +310,8 @@
 				A2207E8A212AA6A7BFAE8B14 /* ToolsView.swift in Sources */,
 				ECBD74C89D7E76EACA834215 /* CSVStatsToolView.swift in Sources */,
 				90B6C05BE581C4233FC073EC /* GroupDetailView.swift in Sources */,
+				716B28CB1FE94B23B5AC7031 /* EmailListFormatter.swift in Sources */,
+				B02CE2C1929A4981B64BB7A2 /* LinkedInEmailListView.swift in Sources */,
 				DFBC57471E79D9BA842EED81 /* AppManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
