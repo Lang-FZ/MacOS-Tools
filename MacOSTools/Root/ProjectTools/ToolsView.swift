@@ -31,6 +31,18 @@ struct ToolsView: View {
                         )
                     }
                     .accessibilityIdentifier("tool.emailList")
+
+                    NavigationLink {
+                        EmailListComparisonView()
+                    } label: {
+                        ToolRow(
+                            systemImage: "arrow.left.arrow.right",
+                            titleKey: "Tools.EmailListComparison.Title",
+                            subtitleKey: "Tools.EmailListComparison.Subtitle",
+                            status: nil
+                        )
+                    }
+                    .accessibilityIdentifier("tool.emailListComparison")
                 } header: {
                     Text(appManager.localized("Tools.Available"))
                 } footer: {

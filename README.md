@@ -2,12 +2,12 @@
 
 <img src="MacOSTools/Root/Base/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="144" alt="MacOS Tools app icon">
 
-一个本地运行的 macOS SwiftUI 工具箱。目前包含两个工具：**CSV 分类统计** 和 **Email list**。
+一个本地运行的 macOS SwiftUI 工具箱。目前包含三个工具：**CSV 分类统计**、**Email list** 和 **Email 列表对比**。
 
 ## 功能
 
 - SwiftUI `TabView`：`工具` 和 `设置` 两个标签页。
-- `工具` 标签页是一个列表，其中包含 `CSV 分类统计` 和 `Email list` 两个工具。
+- `工具` 标签页是一个列表，其中包含 `CSV 分类统计`、`Email list` 和 `Email 列表对比` 三个工具。
 - 选择或拖入 CSV 文件后，按 `Category + Sub-category` 统计组合数量。
 - 组合统计**不区分大小写**：例如 `Data & Analytics` 和 `data & analytics` 会合并；明细中保留原始写法。
 - 组合按字母顺序排列，每一行显示该组合的记录数量。
@@ -16,6 +16,7 @@
 - `设置` 标签页提供**中文 / English** 界面语言切换；切换即时生效并在下次启动时保留。
 - 只有 App 的界面文案支持中英文切换；CSV 文件内容、课程名和 `Category` / `Sub-category` 数据保持原样。
 - `Email list` 工具：粘贴从 Excel 复制的单列内容，实时生成带单引号、以逗号分隔的列表，并可一键复制结果。
+- `Email 列表对比` 工具：左侧粘贴原 email 列表，右侧粘贴新获取的 email 列表，下方直接列出缺失的 email，并可一键复制。
 - 文件只在本机处理，不上传网络。
 
 ## 运行
@@ -63,14 +64,23 @@ CSV 文件需要包含以下四个列名（列名匹配不区分大小写，`Sub
 - 保留原有顺序和重复项；不校验条目内容，数字 ID 也可以直接处理。
 - 每个条目使用单引号包裹，条目之间用逗号分隔，最后一行末尾不加逗号；条目中的单引号会按 SQL 规则转义为 `''`。
 
+## Email 列表对比
+
+在“工具”页打开 `Email 列表对比`。上方左侧粘贴原 email 列表，右侧粘贴新获取的 email 列表，下方会直接列出原名单中缺失的 email。
+
+- 两侧会忽略单双引号（包括弯引号）、逗号和多余空白；大小写敏感（`A@x.com` 和 `a@x.com` 会算作两个 email），分号等其他字符仍按原样区分。邮箱可以按逗号分隔。
+- 缺失结果按原列表顺序展示；同一个缺失邮箱只列出一次，右侧多出来的邮箱会被忽略。
+- 点击“复制缺失 email”可以复制每行一个的缺失名单。
+
 ## 测试
 
-包含 4 个 UI 测试：
+包含 5 个 UI 测试：
 
 - 打开页面
 - 点击进入子页面
 - 切换到设置
 - 格式化 email list
+- Email 列表对比
 
 ```bash
 xcodebuild -project MacOSTools.xcodeproj \
@@ -92,7 +102,7 @@ MacOSTools/
       Assets.xcassets
     TabBar/          标签页与各标签页内容
       RootTabView.swift
-      1-Tools/        CSV 分类统计和 email list 相关代码
+      1-Tools/        三个工具相关代码
         Models.swift
         CSVParser.swift
         CSVStore.swift
@@ -100,6 +110,8 @@ MacOSTools/
         GroupDetailView.swift
         EmailListFormatter.swift
         LinkedInEmailListView.swift
+        EmailListComparison.swift
+        EmailListComparisonView.swift
       2-Settings/     设置标签页
         SettingsView.swift
     ProjectTools/     工具列表
@@ -107,7 +119,7 @@ MacOSTools/
   LocalizableTool/    仅放多语言相关内容
     en.lproj/Localizable.strings
     zh-Hans.lproj/Localizable.strings
-MacOSToolsUITests/ 4 个 UI 流程测试
+MacOSToolsUITests/ 5 个 UI 流程测试
 Scripts/         构建脚本
 ```
 

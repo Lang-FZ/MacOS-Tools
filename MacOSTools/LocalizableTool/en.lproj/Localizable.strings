@@ -12,6 +12,8 @@
 "Tools.CSV.Loaded" = "Loaded {count} records";
 "Tools.EmailList.Title" = "Email list";
 "Tools.EmailList.Subtitle" = "Format a column copied from Excel as a single-quoted, comma-separated list.";
+"Tools.EmailListComparison.Title" = "Email List Comparison";
+"Tools.EmailListComparison.Subtitle" = "Compare the original list with new results and find missing emails.";
 
 // MARK: - CSV
 "CSV.Loading" = "Reading CSV…";
@@ -41,6 +43,21 @@
 "EmailList.Copy" = "Copy Result";
 "EmailList.Copied" = "Copied";
 "EmailList.Footer" = "Each entry is wrapped in single quotes and entries are separated by a comma. There is no comma after the last entry.";
+
+// MARK: - Email list comparison
+"EmailCompare.Description" = "Paste the original email list on the left and the newly fetched email list on the right. Emails missing from the original list appear below. Quotes (including curly quotes), commas, and extra whitespace are ignored; case, semicolons, and all other characters are compared exactly. Duplicate emails are listed once.";
+"EmailCompare.Original.Title" = "Original email list";
+"EmailCompare.Original.Placeholder" = "Paste the original email list, one per line…";
+"EmailCompare.Fetched.Title" = "Newly fetched email list";
+"EmailCompare.Fetched.Placeholder" = "Paste emails from the new results, one per line…";
+"EmailCompare.Missing.Title" = "Missing emails";
+"EmailCompare.MissingCount" = "{count} missing";
+"EmailCompare.EntryCount" = "Entries: {count}";
+"EmailCompare.Placeholder" = "Enter both lists above to see which emails are missing.";
+"EmailCompare.NoMissing" = "No missing emails — the new results cover every email in the original list.";
+"EmailCompare.Clear" = "Clear";
+"EmailCompare.Copy" = "Copy Missing Emails";
+"EmailCompare.Copied" = "Copied";
 
 // MARK: - Settings
 "Settings.Language.Section" = "Language";

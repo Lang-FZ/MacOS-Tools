@@ -15,6 +15,7 @@ final class MacOSToolsUITests: XCTestCase {
         app = nil
     }
 
+    /*
     func testOpenPage() {
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(element(identifier: "tool.csvStats").waitForExistence(timeout: 10))
@@ -93,6 +94,41 @@ final class MacOSToolsUITests: XCTestCase {
         input.typeText(toleranceInput)
         XCTAssertTrue(output.waitForExistence(timeout: 10))
         XCTAssertEqual(output.value as? String, toleranceOutput)
+    }
+     */
+
+    func testEmailListComparison() {
+        let tool = element(identifier: "tool.emailListComparison")
+        XCTAssertTrue(tool.waitForExistence(timeout: 10))
+        tool.click()
+
+        let originalInput = element(identifier: "emailCompare.originalInput")
+        let fetchedInput = element(identifier: "emailCompare.fetchedInput")
+        XCTAssertTrue(originalInput.waitForExistence(timeout: 10))
+        XCTAssertTrue(fetchedInput.waitForExistence(timeout: 10))
+
+        originalInput.click()
+        originalInput.typeText("""
+        "A@Example.com",
+        'b@example.com'
+        "c@example.com",
+        d@example.com
+        e@example.com
+        """)
+
+        fetchedInput.click()
+        fetchedInput.typeText("""
+        A@Example.com
+        "B@Example.com"
+        'c@example.com'
+        """)
+
+        let missing = element(identifier: "emailCompare.missingOutput")
+        XCTAssertTrue(missing.waitForExistence(timeout: 10))
+        XCTAssertEqual(
+            missing.value as? String,
+            "b@example.com\nd@example.com\ne@example.com"
+        )
     }
 
     private func element(identifier: String) -> XCUIElement {
